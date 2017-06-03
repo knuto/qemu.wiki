@@ -7,7 +7,9 @@ See git://git.qemu.org/qemu.git for the official master project.
 ### SR/IOV emulation patches
 
 I have implemented a set of patches to emulate SR/IOV in a virtual machine.
-The patch set is likely to be included in QEMU/KVM 2.6. 
+This patch set should be fully functional but lacks a fully implemented example device in QEMU.
+Obviously I have tested and used it extensively on my device model which is on a format that does not fit 
+well into QEMU (yet) and also others are known to have taken the patch set and made use of it. 
 
 The latest version of this patch set is available in the [sriov_patches_v6](https://github.com/knuto/qemu/tree/sriov_patches_v6) branch.
 
