@@ -13,6 +13,6 @@ well into QEMU (yet) and also others are known to have taken the patch set and m
 
 The latest version of this patch set is available in the [sriov_patches_v7](https://github.com/knuto/qemu/tree/sriov_patches_v7) branch.
 
-In addition to the actual SR/IOV emulation support patches, this branch contains example code to illustrate how to use the patches. This example code "emulates" an igb ethernet device by a very rude subclassing of functionality from the e1000, which igb seems to be based on.
+In addition to the actual SR/IOV emulation support patches, I initially wrote some example code to illustrate how to use the patches. This example code "emulates" an igb ethernet device by a very rude subclassing of functionality from the e1000, which igb seems to be based on. This code is present in the [sriov_patches_v6](https://github.com/knuto/qemu/tree/sriov_patches_v6) with an earlier base which I haven't had time to rebase yet.
 
-These patches are working to an extent where it demonstrates the patch set, but which does not really amount to a working device yet.
+With v6 these patches are working to an extent where it demonstrates the patch set, but which does not really amount to a working device yet.
