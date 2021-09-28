@@ -19,7 +19,7 @@ This code is the final commit in [sriov_patches_v14](https://github.com/knuto/qe
 
 With v6 these patches are working to an extent where it demonstrates the patch set, but which does not really amount to a working device yet.
 
-## Trying out the SR/IOV code using an igb device
+#### Trying out the SR/IOV code using an igb device
 
 On any Linux kernel with the igb driver, the igb driver will detect the emulated device and get as far as to enable interrupts, which does not work as the implementation is only partial.
 
@@ -30,17 +30,21 @@ I have been using a generic Qemu root port to test the device with, eg. start wi
           -device pcie-root-port,slot=2,id=pcie_port.2 \
           -device igb,bus=pcie_port.2
 
+When the machine boots, you can login and verify that you have an igb device:
+ 
+     lspci | grep 82576
+     03:00.0 Ethernet controller: Intel Corporation 82576 Gigabit Network Connection (rev 01)
+      
 It is then possible to enable and disable VFs by either
 
-1. loading/unloading the igb driver and use a nonzero value
-       for the module parameter, eg
+1. loading/unloading the igb driver and use a nonzero value for the module parameter, eg
 
-      rmmod igb
-      modprobe igb max_vfs=2
+     rmmod igb
+     modprobe igb max_vfs=2
 
 Now you should observe 3 devices:
 
-     # lspci | grep 82576
+     lspci | grep 82576
      03:00.0 Ethernet controller: Intel Corporation 82576 Gigabit Network Connection (rev 01)
      03:10.0 Ethernet controller: Intel Corporation 82576 Virtual Function (rev 01)
      03:10.2 Ethernet controller: Intel Corporation 82576 Virtual Function (rev 01)
@@ -61,7 +65,7 @@ Now you should observe 8 devices, 7 VFs and 1 PF:
      03:11.2 Ethernet controller: Intel Corporation 82576 Virtual Function (rev 01)
      03:11.4 Ethernet controller: Intel Corporation 82576 Virtual Function (rev 01)
 
-Then you can disable them again with:
+Then you can disable the VFs again with:
 
      echo 0 > /sys/bus/pci/devices/0000\:03\:00.0/sriov_numvfs
 
