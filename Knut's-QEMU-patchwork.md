@@ -11,7 +11,7 @@ This patch set should be fully functional but lacks a fully implemented example 
 Obviously I have tested and used it extensively on my device model which is on a format that does not fit 
 well into QEMU (yet) and also others are known to have taken the patch set and made use of it. 
 
-The latest version of this patch set is available in the [sriov_patches_v7](https://github.com/knuto/qemu/tree/sriov_patches_v7) branch.
+The latest version of this patch set is available in the [sriov_patches_v14](https://github.com/knuto/qemu/tree/sriov_patches_v14) branch.
 
 In addition to the actual SR/IOV emulation support patches, I have written some example code to illustrate how to use the patches. 
 This example code "emulates" an igb ethernet device based off the e1000e implementation in QEMU. 
