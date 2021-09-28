@@ -48,8 +48,7 @@ Now you should observe 3 devices:
 2. or by using PCIe config space commands via /sys, eg.
 
      echo 7 > /sys/bus/pci/devices/0000\:03\:00.0/sriov_numvfs
-     echo 0 > /sys/bus/pci/devices/0000\:03\:00.0/sriov_numvfs
-
+    
 Now you should observe 8 devices, 7 VFs and 1 PF:
 
      lspci | grep 82576
@@ -61,5 +60,9 @@ Now you should observe 8 devices, 7 VFs and 1 PF:
      03:11.0 Ethernet controller: Intel Corporation 82576 Virtual Function (rev 01)
      03:11.2 Ethernet controller: Intel Corporation 82576 Virtual Function (rev 01)
      03:11.4 Ethernet controller: Intel Corporation 82576 Virtual Function (rev 01)
+
+Then you can disable them again with:
+
+     echo 0 > /sys/bus/pci/devices/0000\:03\:00.0/sriov_numvfs
 
 This is still far from a working network device in any way, but should be useful enough just to demonstrate/play with SR/IOV on a VM.
