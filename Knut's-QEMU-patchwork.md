@@ -25,7 +25,7 @@ On any Linux kernel with the igb driver, the igb driver will detect the emulated
 
 I have been using a generic Qemu root port to test the device with, eg. start with something like
 
-       qemu-kvm -M q35 \
+      qemu-kvm -M q35 \
           ...
           -device pcie-root-port,slot=2,id=pcie_port.2 \
           -device igb,bus=pcie_port.2
@@ -35,8 +35,8 @@ It is then possible to enable and disable VFs by either
 1. loading/unloading the igb driver and use a nonzero value
        for the module parameter, eg
 
-      # rmmod igb
-      # modprobe igb max_vfs=2
+      rmmod igb
+      modprobe igb max_vfs=2
 
 Now you should observe 3 devices:
 
@@ -47,11 +47,19 @@ Now you should observe 3 devices:
 
 2. or by using PCIe config space commands via /sys, eg.
 
-     # echo 7 > /sys/bus/pci/devices/0000\:03\:00.0/sriov_numvfs
-     # echo 0 > /sys/bus/pci/devices/0000\:03\:00.0/sriov_numvfs
+     echo 7 > /sys/bus/pci/devices/0000\:03\:00.0/sriov_numvfs
+     echo 0 > /sys/bus/pci/devices/0000\:03\:00.0/sriov_numvfs
 
 Now you should observe 8 devices, 7 VFs and 1 PF:
 
-     # lspci | grep 82576
+     lspci | grep 82576
+     03:00.0 Ethernet controller: Intel Corporation 82576 Gigabit Network Connection (rev 01)
+     03:10.0 Ethernet controller: Intel Corporation 82576 Virtual Function (rev 01)
+     03:10.2 Ethernet controller: Intel Corporation 82576 Virtual Function (rev 01)
+     03:10.4 Ethernet controller: Intel Corporation 82576 Virtual Function (rev 01)
+     03:10.6 Ethernet controller: Intel Corporation 82576 Virtual Function (rev 01)
+     03:11.0 Ethernet controller: Intel Corporation 82576 Virtual Function (rev 01)
+     03:11.2 Ethernet controller: Intel Corporation 82576 Virtual Function (rev 01)
+     03:11.4 Ethernet controller: Intel Corporation 82576 Virtual Function (rev 01)
 
 This is still far from a working network device in any way, but should be useful enough just to demonstrate/play with SR/IOV on a VM.
