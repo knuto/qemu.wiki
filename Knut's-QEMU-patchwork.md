@@ -1,10 +1,8 @@
-My ongoing patch work with QEMU/KVM.
-
-I maintain this to complement patch work done via the qemu-devel list.
+**Note: The SR/IOV patch set is now an integral part of QEMU from v.7.1.0 **
 
 See git://git.qemu.org/qemu.git for the official master project.
 
-### SR/IOV emulation patches
+### SR/IOV emulation patches (now upstream)
 
 I have implemented a set of patches to emulate SR/IOV in a virtual machine.
 This patch set should be fully functional but lacks a fully implemented example device in QEMU.
@@ -13,8 +11,18 @@ well into QEMU (yet) and also others are known to have taken the patch set and m
 
 The latest version of this patch set is available in the [sriov_patches_v14](https://github.com/knuto/qemu/tree/sriov_patches_v14) branch.
 
-In addition to the actual SR/IOV emulation support patches, I have written some example code to illustrate how to use the patches. 
-This example code "emulates" an igb ethernet device based off the e1000e implementation in QEMU. 
+## Examples of use
+Thanks to the work of Łukasz Gieryk <lukasz.gieryk@linux.intel.com> and others, there's now a working example 
+of an NVME Express device using the SR/IOV patches in upstream QEMU. You can get a simple one with max 3 VFS to play with 
+in your VM with something along the lines of these parameters:
+ 
+       qemu-kvm -M q35 \
+             ...
+             -device nvme-subsys,id=subsys0 \
+             -device nvme,id=nvme0,bus=pcie.0,addr=4.0,serial=deadbead,subsys=subsys0,sriov_max_vfs=3,sriov_vq_flexible=6,sriov_vi_flexible=3
+
+In addition to the actual SR/IOV emulation support patches, I early on wrote some very incomplete example code just 
+to illustrate how to use the patches. This example code "emulates" an igb ethernet device based off the e1000e implementation in QEMU. 
 This code is the final commit in [sriov_patches_v14](https://github.com/knuto/qemu/tree/sriov_patches_v14)
 
 With v6 these patches are working to an extent where it demonstrates the patch set, but which does not really amount to a working device yet.
